@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Bildirim izni (E8: ilk bölüm sonunda sorulur; Android 13+ çalışma zamanında istenir). Gönderim F1'de. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- F1: telefon yeniden başlayınca bildirim planı yeniden kurulur. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- F3: titreşim desenleri. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="Bilinmeyen Numara"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="false"
+        android:theme="@android:style/Theme.Material.NoActionBar">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Yerel bildirimler (F1, platform/ Notifications.android.kt). -->
+        <receiver
+            android:name="com.bilinmeyennumara.platform.NotificationReceiver"
+            android:exported="false" />
+        <receiver
+            android:name="com.bilinmeyennumara.platform.BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Ödüllü reklam (F4): uygulama kimliği zorunlu; geliştirmede Google'ın örnek kimliği, yayında local.properties. -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${admobAppId}" />
+        <meta-data
+            android:name="bilinmeyennumara.admob.rewarded"
+            android:value="${admobRewarded}" />
+        <!-- Satın alma (F5): RevenueCat anahtarı local.properties'ten; boşsa mağaza kapalı. -->
+        <meta-data
+            android:name="bilinmeyennumara.revenuecat.key"
+            android:value="${revenueCatKey}" />
+
+        <!-- Son kartı paylaşımı (E7, platform/ Share.android.kt): sadece önbellekteki paylasim/ klasörü, sadece okuma izniyle. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.paylasim"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/paylasim_yollari" />
+        </provider>
+    </application>
+
+</manifest>

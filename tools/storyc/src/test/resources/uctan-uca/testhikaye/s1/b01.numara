@@ -1,0 +1,69 @@
+@hikaye testhikaye
+@sezon 1
+@bolum 1
+@baslik Uçtan uca: ilk gece
+@karakter Selin sahip
+@karakter Kerem ascii
+@ozellik sarj baslangic=2
+
+# D7 test hikâyesi: senaryo formatının bütün komutları en az bir kez kullanılır.
+@sahne koridor muzik=gerilim ortam=yagmur
+Selin: orada mısın
+Selin: [foto kapi_alti] bak bu sabah çektim
+Kerem: [ses kerem_01] beni duyuyor musun
+@duraklat 2sn
+@ses kapi_gicirti
+@efekt glitch
+@muzik dur
+@gecikme 1sa -> sessiz
+? Kimsin? -> kimsin [bayrak merakli] [guven +2]
+? Yanlış numara. -> yanlis [guven -1]
+? Polisi ara. -> polis (eger guven >= 5)
+
+== kimsin
+Sen: buradayım
+@telefon_ani oda_karanlik
+Selin: ışığı söndür
+@efekt isik_soner
+Selin: kapının altında bir gölge var
+@sahne koridor
+@bekle 5dk "Selin 5 dakika sonra yazacak"
+@delil kapi_alti ipucu=sayac -> sayac
+Selin: bir şey göremedin mi?
+@git devam
+
+== sayac
+Selin: sayacı buldun!
+@bayrak sayaci_buldu
+@git devam
+
+== yanlis
+Selin: lütfen gitme
+@guven -1
+@git devam
+
+== polis
+Selin: polise mi?
+@bayrak polis
+@git devam
+
+== sessiz
+Selin: cevap vermedin
+@bayrak sessiz_kaldi
+@git devam
+
+== devam
+@sarj -1
+Selin: şarjım azalıyor
+@sarj -1
+Selin: sabah oldu, telefon açıldı
+@sarj +30
+@galeri kayip_haberi liste_cumlesi
+@bekle 21:00 "Selin akşam yazacak"
+@eger !merakli -> son_kisa
+Selin: merak ediyorsun, biliyorum
+@bolum_sonu
+
+== son_kisa
+Selin: yarın konuşuruz
+@bolum_sonu

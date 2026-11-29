@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./**/*.jks)",
+      "Read(./**/*.keystore)",
+      "Read(./**/keystore.properties)",
+      "Read(./**/google-services.json)",
+      "Read(./**/GoogleService-Info.plist)"
+    ]
+  },
+  "enabledPlugins": {
+    "android-skills@android-skills": true,
+    "security-guidance@anthropic-plugin-directory": true,
+    "superpowers@anthropic-plugin-directory": true
+  }
+}

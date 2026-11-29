@@ -1,0 +1,16 @@
+# Varsayılan detekt kurallarının üzerine yazılan ayarlar (buildUponDefaultConfig = true).
+
+naming:
+  FunctionNaming:
+    # Compose: @Composable fonksiyonlar büyük harfle başlar.
+    ignoreAnnotated:
+      - 'Composable'
+
+style:
+  MaxLineLength:
+    maxLineLength: 140
+  MagicNumber:
+    # Compose arayüz kodunda renk ve ölçü sabitleri olağan; tema token'larına taşınınca (B6) yeniden sıkılaştırılacak.
+    ignorePropertyDeclaration: true
+    ignoreAnnotated:
+      - 'Composable'

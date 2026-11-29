@@ -1,0 +1,20 @@
+# Satır sonları
+* text=auto eol=lf
+*.bat text eol=crlf
+gradlew text eol=lf
+
+# Üretilen görsel ve sesler Git LFS'te tutulur
+assets-src/**/*.png filter=lfs diff=lfs merge=lfs -text
+assets-src/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+assets-src/**/*.webp filter=lfs diff=lfs merge=lfs -text
+assets-src/**/*.mp3 filter=lfs diff=lfs merge=lfs -text
+assets-src/**/*.ogg filter=lfs diff=lfs merge=lfs -text
+assets-src/**/*.wav filter=lfs diff=lfs merge=lfs -text
+assets-src/**/*.m4a filter=lfs diff=lfs merge=lfs -text
+
+# İkili dosyalar
+*.jar binary
+*.wav binary
+*.mp3 binary
+*.ttf binary
+*.otf binary

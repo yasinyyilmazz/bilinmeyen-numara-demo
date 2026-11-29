@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Titreşim (F3): kütüphane kendi ihtiyacını bildirir; uygulamanın bildirimiyle birleşir. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+</manifest>

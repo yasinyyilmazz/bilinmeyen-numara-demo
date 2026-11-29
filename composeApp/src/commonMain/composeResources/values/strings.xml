@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bilinmeyen Numara</string>
+
+    <!-- Hikâyeler -->
+    <string name="story_gece0312_title">Gece 03.12</string>
+    <string name="story_gece0312_tagline">Üst kattaki daire boş. Ayak sesleri değil.</string>
+    <string name="story_gece0312_number">+90 5██ ███ ██ 47</string>
+    <string name="story_kayipsinyal_title">Kayıp Sinyal</string>
+    <string name="story_kayipsinyal_tagline">Şarj %23. Karşı yamaçta bir ışık.</string>
+    <string name="story_kayipsinyal_number">+90 5██ ███ ██ 08</string>
+    <string name="story_ayla1998_title">Ayla, 1998</string>
+    <string name="story_ayla1998_tagline">Ağabeyinin numarasına yazıyor. 28 yıl önceden.</string>
+    <string name="story_ayla1998_number">+90 5██ ███ ██ 98</string>
+    <!-- Geliştirme sürümünde görünen test hikâyesi (D7, E3) -->
+    <string name="story_testhikaye_title">Test hikâyesi</string>
+    <string name="story_testhikaye_tagline">Bütün komutlar, baştan sona.</string>
+    <string name="story_testhikaye_number">+90 5██ ███ ██ 00</string>
+
+    <!-- Ekran başlıkları -->
+    <string name="inbox_title">Mesajlar</string>
+    <string name="game_title">Sohbet</string>
+    <string name="evidence_title">Delil</string>
+    <string name="archive_title">Arşiv</string>
+    <string name="endings_title">Sonlar</string>
+    <string name="ending_card_title">Son kartı</string>
+    <string name="store_title">Mağaza</string>
+    <string name="daily_reward_title">Günlük ödül</string>
+    <string name="settings_title">Ayarlar</string>
+
+    <!-- Eylemler -->
+    <string name="action_back">Geri</string>
+    <string name="action_play">Sohbete gir</string>
+    <string name="action_continue">Sohbete dön</string>
+    <string name="action_archive">Arşiv</string>
+    <string name="action_evidence">Delile bak</string>
+    <string name="action_store">Mağaza</string>
+    <string name="action_daily_reward">Günlük ödül</string>
+    <string name="action_settings">Ayarlar</string>
+    <string name="action_endings">Sonlar</string>
+    <string name="action_story_card">Hikâye kartı</string>
+
+    <!-- Oyun ekranı (E3) -->
+    <string name="game_episode_label">%1$d. sezon · %2$d. bölüm</string>
+    <string name="game_episode_end">Bölüm bitti</string>
+    <string name="game_season_end_named">Sezon sonu · %1$s</string>
+    <string name="game_ending">Son %1$s</string>
+    <string name="game_next_episode">Sonraki bölüm</string>
+    <string name="game_next_soon">Yeni bölüm yakında.</string>
+    <string name="action_ending_card">Son kartını gör</string>
+    <string name="game_coming_soon">Bu numaradan yeni mesaj yakında.</string>
+    <string name="game_dev_skip_wait">Beklemeyi atla (geliştirici)</string>
+    <string name="game_evidence_prompt">Fotoğrafa iyi bak. Bir şey dikkatini çekiyor mu?</string>
+    <string name="game_evidence_found">Bir şey buldum</string>
+    <string name="game_evidence_missed">Göremedim</string>
+
+    <!-- Delil ve fotoğraf görüntüleyici (E6) -->
+    <string name="evidence_hint_mark">Fotoğrafa iyi bak. Bir şey görürsen üstüne dokun; iki parmağınla yakınlaştırabilirsin.</string>
+    <string name="evidence_hint_look">Fotoğrafa iyi bak; iki parmağınla yakınlaştırabilirsin.</string>
+    <string name="evidence_show">Bunu göster</string>
+    <string name="photo_zoom_hint">İki parmağınla yakınlaştır; çift dokununca geri döner.</string>
+
+    <!-- Arşiv, sonlar koleksiyonu, hikâye kartı (E6) -->
+    <string name="archive_hint">Değişen fotoğraflar ve gazete küpürleri burada durur.</string>
+    <string name="archive_empty">Arşiv henüz boş.</string>
+    <string name="endings_count">%1$d/%2$d</string>
+    <string name="endings_hidden">???</string>
+    <string name="endings_obtained">Alındı</string>
+    <string name="endings_none_yet">Sonlar sezon finaliyle açılır.</string>
+    <string name="story_card_season">%1$d. sezon</string>
+    <string name="story_card_locked">Henüz açılmadı</string>
+    <string name="story_card_done">Bitti</string>
+    <string name="story_card_current">Sıradaki</string>
+    <string name="story_card_endings">Sonlar · %1$d/%2$d</string>
+    <string name="story_card_next_episode">Yeni bölüm yakında</string>
+    <string name="story_card_next_season">Yeni sezon yakında</string>
+    <string name="story_card_no_episodes">Bu numaradan henüz bölüm yok.</string>
+    <string name="game_error_update">Bu sohbet uygulamanın daha yeni bir sürümünü istiyor. Uygulamayı güncelle; ilerlemen silinmedi.</string>
+    <string name="game_error_broken">Bu sohbet şu an açılamadı. İlerlemen silinmedi.</string>
+
+    <!-- Mesaj kutusu (E2) -->
+    <string name="inbox_you">Sen</string>
+    <string name="inbox_photo">Fotoğraf</string>
+    <string name="inbox_voice">Sesli mesaj</string>
+    <string name="inbox_yesterday">Dün</string>
+    <string name="inbox_status_wrote">Yeni mesaj var</string>
+    <string name="inbox_status_episode_done">Bölüm bitti. Yenisi yakında.</string>
+    <string name="inbox_status_season_done">Sezon bitti. Yeni sezon yakında.</string>
+    <string name="inbox_wait_battery">Şarjı bitti. Sabah yazacak.</string>
+    <string name="inbox_error_update">Bu kayıt uygulamanın daha yeni bir sürümüyle yazılmış. Uygulamayı güncelle; ilerlemen silinmedi.</string>
+    <string name="inbox_error_unreadable">Kayıt okunamadı. İlerlemen silinmedi; uygulamayı yeniden başlatmayı dene.</string>
+
+    <!-- Geliştirici araçları (sadece geliştirme sürümünde) -->
+    <string name="action_dev_sample">Örnek kayıt yükle</string>
+    <string name="action_dev_reset">Kaydı sıfırla</string>
+    <string name="dev_sample_speaker_selin">Selin</string>
+    <string name="dev_sample_speaker_deniz">Deniz</string>
+    <string name="dev_sample_selin_1">orada mısın?</string>
+    <string name="dev_sample_player_1">Buradayım. Sen kimsin?</string>
+    <string name="dev_sample_selin_2">kapının altından ışık geliyor. üst kat boş olmalıydı.</string>
+    <string name="dev_sample_deniz_1">sinyal gidip geliyor. karşı yamaçta yine o ışık yandı.</string>
+    <string name="dev_sample_deniz_wait">Deniz 47 dakika sonra yazacak</string>
+
+    <!-- Ayarlar -->
+    <string name="settings_reduce_effects">Efektleri azalt</string>
+    <string name="settings_reduce_effects_hint">Yanıp sönen ışık, ekran sallanması, bozulma, parçacıklar ve hareketli arka plan kapanır. Titreşim etkilenmez.</string>
+
+    <!-- Ayarlar (E7) -->
+    <string name="settings_section_notifications">Bildirimler</string>
+    <string name="settings_section_sound">Ses ve titreşim</string>
+    <string name="settings_section_display">Görünüm</string>
+    <string name="settings_section_account">Hesap ve yedekleme</string>
+    <string name="settings_section_privacy">Gizlilik</string>
+    <string name="settings_section_developer">Geliştirici</string>
+    <string name="settings_notifications">Bildirimler</string>
+    <string name="settings_notifications_hint">Bekleme bitince ve karakter yazınca bildirim gelir.</string>
+    <string name="settings_quiet_hours">Gece sessiz saatleri</string>
+    <string name="settings_quiet_hours_hint">Bu saatlerde bildirim gelmez; bekleme biterse mesaj sabah gelir.</string>
+    <string name="settings_quiet_start">Başlangıç</string>
+    <string name="settings_quiet_end">Bitiş</string>
+    <string name="settings_real_time">Gerçek saat modu</string>
+    <string name="settings_real_time_hint">Saati belli beklemeler gerçek saatte biter: Gece 03.12'de mesaj gerçekten 03.12'de gelir. Değişiklik sohbete yeniden girince geçerli olur.</string>
+    <string name="settings_music">Müzik ve ortam sesi</string>
+    <string name="settings_music_hint">Sahnelerin müziği, yağmur ve oda sesleri.</string>
+    <string name="settings_sounds">Ses efektleri</string>
+    <string name="settings_sounds_hint">Kapı gıcırtısı, bildirim sesi gibi kısa sesler. Sesli mesajlar her zaman çalar.</string>
+    <string name="settings_vibration">Titreşim</string>
+    <string name="settings_vibration_hint">Mesaj düşünce ve sahnedeki titreşim anlarında.</string>
+    <string name="settings_text_size">Yazı boyutu</string>
+    <string name="settings_text_small">Küçük</string>
+    <string name="settings_text_normal">Normal</string>
+    <string name="settings_text_large">Büyük</string>
+    <string name="settings_text_largest">Çok büyük</string>
+    <string name="settings_account_note">İlerlemen ve ayarların şimdilik sadece bu telefonda. Bulut yedeği ve hesapla geri yükleme yakında.</string>
+    <string name="settings_privacy_note">Gizlilik politikası, reklam ve analitik izinleri yayından önce burada olacak.</string>
+    <string name="a11y_hour_earlier">%1$s bir saat erken</string>
+    <string name="a11y_hour_later">%1$s bir saat geç</string>
+
+    <!-- Bekleme kartı (E7) -->
+    <string name="wait_free_hint">Beklemek ücretsiz. İstersen hemen devam et:</string>
+    <string name="wait_skip_keys">Atla · %1$d anahtar</string>
+    <string name="wait_balance">Anahtarın: %1$d</string>
+    <string name="wait_buy_keys">Anahtar al</string>
+    <string name="wait_skip_ad">Reklam izle</string>
+    <string name="wait_skip_ad_soon">Beklemeyi %1$d dakika kısaltır. Yakında.</string>
+    <string name="wait_skip_club">Numara Kulübü</string>
+    <string name="wait_skip_club_detail">Kulüp üyeleri beklemeyi sınırsız atlar.</string>
+    <string name="wait_skip_club_member">Kulüp üyesisin: hemen atla.</string>
+
+    <!-- Mağaza (E7; satın alma F5) -->
+    <string name="store_keys_section">Anahtar paketleri</string>
+    <string name="store_pack_small">Bir avuç anahtar</string>
+    <string name="store_pack_medium">Anahtarlık</string>
+    <string name="store_pack_large">Anahtar sandığı</string>
+    <string name="store_keys_amount">%1$d anahtar</string>
+    <string name="store_club_section">Numara Kulübü</string>
+    <string name="store_club_benefit_skip">Beklemeleri sınırsız atla</string>
+    <string name="store_club_benefit_early">Yeni bölümlere 3 gün erken eriş</string>
+    <string name="store_club_benefit_keys">Her hafta 5 bonus anahtar</string>
+    <string name="store_club_weekly">Haftalık</string>
+    <string name="store_club_monthly">Aylık</string>
+    <string name="store_club_yearly">Yıllık</string>
+    <string name="store_club_weekly_detail">Her hafta yenilenir</string>
+    <string name="store_club_monthly_detail">Her ay yenilenir</string>
+    <string name="store_club_yearly_detail">Her yıl yenilenir</string>
+    <string name="store_club_active">Kulüp üyesisin.</string>
+    <string name="store_club_terms">Abonelik seçtiğin dönemin sonunda kendiliğinden yenilenir. Mağaza hesabının abonelik ayarlarından istediğin zaman iptal edebilirsin; iptal, dönemin sonunda geçerli olur. Kullanım şartları ve gizlilik politikası yayından önce eklenecek.</string>
+    <string name="store_restore">Satın alımları geri yükle</string>
+    <string name="store_unavailable">Satın alma henüz açık değil; fiyatlar mağazadan gelecek.</string>
+    <string name="store_price_missing">—</string>
+    <string name="a11y_buy">%1$s, %2$s, %3$s</string>
+
+    <!-- Günlük ödül (E7; seri H3) -->
+    <string name="daily_rules">Her gün uygulamayı aç, anahtarını al. 7. gün büyük ödül var. Bir günü kaçırırsan seri bir gün daha bekler.</string>
+    <string name="daily_day">%1$d. gün</string>
+    <string name="daily_reward">+%1$d</string>
+    <string name="daily_claim">Ödülü al</string>
+    <string name="daily_claimed">Bugünün ödülünü aldın. Yarın yine gel.</string>
+    <string name="daily_unavailable">Günlük ödül yakında açılacak.</string>
+    <string name="a11y_daily_day">%1$d. gün, %2$d anahtar, %3$s</string>
+    <string name="a11y_daily_claimed">alındı</string>
+    <string name="a11y_daily_today">bugün</string>
+    <string name="a11y_daily_upcoming">sırada</string>
+
+    <!-- Son kartı (E7) -->
+    <string name="ending_card_season_end">%1$d. sezon sonu</string>
+    <string name="ending_card_hidden">%1$d. sezon sonu · gizli son</string>
+    <string name="ending_card_line">Bu sonu buldum. Sen hangisini bulacaksın?</string>
+    <string name="ending_card_unavailable">Bu sonu henüz bulmadın.</string>
+    <string name="ending_share_text">Bilinmeyen Numara · %1$s: «%2$s» sonunu buldum. Sen hangisini bulacaksın?</string>
+    <string name="action_share">Paylaş</string>
+
+    <!-- Erişilebilirlik (ekran okuyucu) -->
+    <string name="a11y_photo">Fotoğraf</string>
+    <string name="a11y_close">Kapat</string>
+    <string name="a11y_battery">Şarj yüzde %1$d</string>
+    <string name="a11y_voice_play">Sesli mesajı oynat</string>
+    <string name="a11y_voice_pause">Sesli mesajı durdur</string>
+    <string name="a11y_typing">%1$s yazıyor</string>
+    <string name="a11y_unread">%1$d okunmamış mesaj</string>
+    <string name="a11y_keys">%1$d anahtar</string>
+    <string name="a11y_wait">%1$s. Kalan süre %2$s</string>
+
+    <!-- Tasarım önizleme (E1; sadece geliştirme sürümünde, Ayarlar'dan açılır) -->
+    <string name="action_design_preview">Tasarım önizleme</string>
+    <string name="preview_title">Tasarım önizleme</string>
+    <string name="preview_section_accent">Hikâye rengi</string>
+    <string name="preview_section_colors">Renkler</string>
+    <string name="preview_section_type">Yazı</string>
+    <string name="preview_section_messages">Mesajlar</string>
+    <string name="preview_section_choices">Seçim kartları</string>
+    <string name="preview_section_counters">Sayaçlar</string>
+    <string name="preview_section_badges">Rozetler</string>
+    <string name="preview_section_phone">Telefon anı</string>
+    <string name="preview_phone_enter">Telefon anına geç</string>
+    <string name="preview_phone_exit">Sahneye dön</string>
+    <string name="preview_light_off">Işığı söndür</string>
+    <string name="preview_light_on">Işığı yak</string>
+    <string name="preview_speaker">Selin</string>
+    <string name="preview_message_1">orada mısın?</string>
+    <string name="preview_message_2">bu numarayı nereden buldum bilmiyorum. lütfen cevap ver, kimseye güvenemiyorum.</string>
+    <string name="preview_message_player">Buradayım. Sen kimsin?</string>
+    <string name="preview_photo_caption">kapının altından ışık geliyor. üst kat boş olmalıydı.</string>
+    <string name="preview_voice_transcript">dinle… ileri… geri… biri yürüyor.</string>
+    <string name="preview_choice_1">Kimsin?</string>
+    <string name="preview_choice_2">Yanlış numara.</string>
+    <string name="preview_choice_3">Polisi ara.</string>
+    <string name="preview_wait_label">Selin 47 dakika sonra yazacak</string>
+    <string name="preview_wait_long_label">Deniz sabah yazacak</string>
+    <string name="preview_tag_new">Yeni</string>
+    <string name="preview_tag_soon">Yakında</string>
+    <string name="preview_tag_hidden">???</string>
+    <string name="preview_type_sample">Kapının altından ışık geliyor · ğüşıöç İĞÜŞÖÇ 0123456789</string>
+
+    <!-- İlk açılış (E8): ışık hassasiyeti uyarısı ve gelen bildirim sahnesi -->
+    <string name="warning_title">Işık hassasiyeti uyarısı</string>
+    <string name="warning_body">Bu oyunda yanıp sönen ışıklar, ekran sallanması ve görüntü bozulmaları var. Işığa duyarlıysan efektleri azaltabilirsin. Bu ayarı istediğin zaman Ayarlar'dan değiştirebilirsin.</string>
+    <string name="warning_reduce">Efektleri azalt</string>
+    <string name="warning_continue">Devam et</string>
+    <string name="intro_sender">Bilinmeyen Numara</string>
+    <string name="intro_now">şimdi</string>
+    <string name="intro_hint">Açmak için dokun</string>
+    <string name="intro_photo">Fotoğraf</string>
+    <string name="intro_voice">Sesli mesaj</string>
+    <string name="a11y_intro_notification">Bildirim. %1$s: %2$s</string>
+
+    <!-- Oyun ekranı (E8): hatırlama etiketi, ücretsiz atlama, bildirim izni sorusu, mesaj kutusuna dönüş -->
+    <string name="memory_note">%1$s bunu hatırlayacak.</string>
+    <string name="wait_free_first">Beklemeden devam et (ilki bedava)</string>
+    <string name="wait_free_left">Beklemeden devam et (%1$d ücretsiz hak)</string>
+    <string name="notify_question">%1$s yazınca haber verelim mi?</string>
+    <string name="notify_yes">Evet, haber ver</string>
+    <string name="notify_no">Şimdi değil</string>
+    <string name="action_go_inbox">Mesajlara git</string>
+
+    <!-- Erişilebilirlik (E9) -->
+    <string name="settings_high_contrast">Yüksek kontrast</string>
+    <string name="settings_high_contrast_hint">Balonlar ve kartlar opak, yazılar daha belirgin olur.</string>
+    <string name="a11y_masked_number">Gizli numara, %1$s ile bitiyor</string>
+    <string name="a11y_message">%1$s: %2$s</string>
+    <string name="a11y_photo_message">%1$s, fotoğraf: %2$s. %3$s</string>
+    <string name="a11y_photo_message_plain">%1$s, fotoğraf. %2$s</string>
+    <string name="a11y_voice_message">%1$s, sesli mesaj, %2$s: %3$s</string>
+    <string name="a11y_seconds">%1$d saniye</string>
+    <string name="a11y_episode_label">%1$d. Sezon, %2$d. Bölüm</string>
+    <string name="a11y_prompt_choice">Cevabını seç, %1$d seçenek</string>
+    <string name="a11y_episode_end">Bölüm bitti</string>
+    <string name="a11y_season_end">Sezon sonu, %1$s</string>
+    <string name="a11y_remaining_minutes">%1$d dakika</string>
+    <string name="a11y_remaining_hours">%1$d saat %2$d dakika</string>
+    <string name="a11y_remaining_hours_only">%1$d saat</string>
+    <string name="a11y_remaining_less_than_minute">1 dakikadan az</string>
+    <string name="a11y_phone_moment">Telefon anı</string>
+    <string name="a11y_light_off">Işık söndü</string>
+    <string name="a11y_light_on">Işık yandı</string>
+    <string name="a11y_evidence_found">Delil: %1$s</string>
+    <string name="a11y_evidence_found_plain">Delil bulundu</string>
+    <string name="a11y_hidden_ending">Gizli son, henüz bulunmadı</string>
+    <string name="a11y_ending_card">Son kartı: %1$s, %2$s, %3$s</string>
+    <string name="a11y_locked_episode">Henüz açılmadı</string>
+
+    <!-- Platform köprüleri (Faz 5) -->
+    <string name="notification_channel">Hikâyeler</string>
+    <string name="notification_body">%1$s yazdı</string>
+
+    <!-- Geçici iskelet notu -->
+    <string name="store_pack_starter">Başlangıç paketi</string>
+    <string name="store_starter_detail">%1$d anahtar · kurulumdan sonraki 48 saat, tek seferlik</string>
+    <string name="store_purchase_failed">Satın alma tamamlanamadı. Ücret alınmadıysa tekrar deneyebilirsin.</string>
+    <string name="store_restore_done">Satın alımlar geri yüklendi.</string>
+    <string name="wait_skip_ad_loading">Beklemeyi %1$d dakika kısaltır. Reklam hazırlanıyor.</string>
+    <string name="wait_skip_ad_limit">Bugünlük reklam hakkın bitti. Yarın yine izleyebilirsin.</string>
+    <string name="wait_skip_ad_left">Beklemeyi %1$d dakika kısaltır. Bugün %2$d hakkın var.</string>
+    <string name="settings_privacy_options">Gizlilik seçenekleri</string>
+    <string name="game_replay">Bölümü yeniden oyna · %1$d anahtar</string>
+    <string name="game_replay_buy">Yeniden oynamak için anahtar al (%1$d anahtar)</string>
+</resources>

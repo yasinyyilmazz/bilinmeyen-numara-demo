@@ -1,0 +1,29 @@
+# Herkese açık kopya: yalnızca gizli anahtar taraması (hikâye içerikleri bu depoda olmadığı için derleme/test işleri çıkarıldı).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  # gitleaks-action, PR'daki commit listesini okumak için bu izne ihtiyaç duyar.
+  pull-requests: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gizli-anahtar:
+    name: Gizli anahtar taraması
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

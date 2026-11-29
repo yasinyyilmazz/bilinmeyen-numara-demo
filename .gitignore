@@ -1,0 +1,40 @@
+# Gradle ve derleme çıktıları
+.gradle/
+build/
+.kotlin/
+captures/
+*.apk
+*.aab
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Yerel ayarlar ve GİZLİ dosyalar (asla commit edilmez)
+local.properties
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+GoogleService-Info.plist
+service-account*.json
+
+# Claude Code yerel ayarları (kişisel)
+.claude/settings.local.json
+
+# iOS
+iosApp/build/
+iosApp/*.xcodeproj/xcuserdata/
+iosApp/*.xcworkspace/xcuserdata/
+iosApp/Pods/
+
+# Görsel aracından indirilen ham görseller (geçici); oyuna girenlerin orijinali assets-src/_ham/ altında (I2)
+/images/
+
+# Python
+__pycache__/

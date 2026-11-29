@@ -1,0 +1,24 @@
+@hikaye testhikaye
+@sezon 2
+@bolum 1
+@baslik Uçtan uca: yeni sezon
+@karakter Selin sahip
+@karakter Kerem
+
+@sahne yeni_ev
+@eger onceki_son == a -> acilis_a
+@eger onceki_son == c -> acilis_c
+Kerem: Bu telefon artık bende.
+@git ortak
+
+== acilis_a
+Selin: yine ben
+@git ortak
+
+== acilis_c
+Kerem: kutuyu sen açtın
+@git ortak
+
+== ortak
+Selin: bitmedi
+@bolum_sonu

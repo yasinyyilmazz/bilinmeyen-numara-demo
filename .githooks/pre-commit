@@ -1,0 +1,24 @@
+#!/bin/sh
+# Commit öncesi gizli anahtar taraması (B3).
+# Bir kez etkinleştir:  git config core.hooksPath .githooks
+# gitleaks kurulumu:    Windows: winget install Gitleaks.Gitleaks   macOS: brew install gitleaks
+
+GITLEAKS="$(command -v gitleaks 2>/dev/null)"
+if [ -z "$GITLEAKS" ] && [ -n "$LOCALAPPDATA" ]; then
+    for candidate in "$LOCALAPPDATA"/Microsoft/WinGet/Packages/Gitleaks.Gitleaks_*/gitleaks.exe; do
+        [ -f "$candidate" ] && GITLEAKS="$candidate"
+    done
+fi
+
+if [ -z "$GITLEAKS" ]; then
+    echo "HATA: gitleaks bulunamadı; gizli anahtar taraması yapılmadan commit edilemez." >&2
+    echo "Kur: winget install Gitleaks.Gitleaks (Windows) ya da brew install gitleaks (macOS)" >&2
+    exit 1
+fi
+
+"$GITLEAKS" git --pre-commit --staged --redact --no-banner --verbose
+status=$?
+if [ $status -ne 0 ]; then
+    echo "HATA: Commit'te gizli anahtar olabilecek bir değer bulundu. Dosyadan çıkarıp .env'e taşı." >&2
+fi
+exit $status

@@ -1,0 +1,36 @@
+@hikaye testhikaye
+@sezon 1
+@bolum 2
+@baslik Uçtan uca: final
+@karakter Selin sahip
+@ozellik sarj
+
+@sahne cati
+Selin: son gece
+@eger sessiz_kaldi -> kotu
+? Kutuyu aç. -> kutu (eger merakli ve guven >= 7)
+? Bekle. -> bekle_son
+? Kaç. -> kotu [guven -2]
+
+== kutu
+Selin: kutunun içinde ne var?
+@eger sayaci_buldu -> gizli
+Selin: iyi ki açtık
+@son a
+
+== gizli
+Selin: sayaç kutunun anahtarıymış
+@son c
+
+== bekle_son
+Selin: bekledik ve sabah oldu
+@eger guven >= 6 -> iyi
+@git kotu
+
+== iyi
+Selin: güvendin bana
+@son a
+
+== kotu
+Selin: gitmemeliydin
+@son b
