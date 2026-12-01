@@ -93,6 +93,15 @@
     <!-- Geliştirici araçları (sadece geliştirme sürümünde) -->
     <string name="action_dev_sample">Örnek kayıt yükle</string>
     <string name="action_dev_reset">Kaydı sıfırla</string>
+    <string name="dev_quick_mode">Hızlı test modu</string>
+    <string name="dev_quick_mode_hint">Yazıyor ve duraklamalar 10 kat hızlı, beklemeler kendiliğinden atlanır. Uygulama kapanınca kapanır.</string>
+    <string name="action_dev_jump">Bölüme git</string>
+    <string name="dev_jump_title">Bölüme git</string>
+    <string name="dev_jump_episode">%1$d. sezon, %2$d. bölüm: %3$s</string>
+    <string name="dev_jump_confirm">%1$s kaydı bu bölümün başına alınacak. Bu hikâyedeki ilerleme silinir.</string>
+    <string name="dev_jump_go">Git</string>
+    <string name="dev_jump_cancel">Vazgeç</string>
+    <string name="dev_jump_none">Yayında bölüm yok</string>
     <string name="dev_sample_speaker_selin">Selin</string>
     <string name="dev_sample_speaker_deniz">Deniz</string>
     <string name="dev_sample_selin_1">orada mısın?</string>

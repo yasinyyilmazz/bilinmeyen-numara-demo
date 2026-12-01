@@ -1,6 +1,7 @@
 package com.bilinmeyennumara.app.game
 
 import com.bilinmeyennumara.app.analytics.GameAnalytics
+import com.bilinmeyennumara.app.dev.jumpProgress
 import com.bilinmeyennumara.app.store.Purchases
 import com.bilinmeyennumara.app.ui.effects.EffectPulse
 import com.bilinmeyennumara.content.EpisodeSource
@@ -189,6 +190,7 @@ class GameViewModelTest {
         descriptions: Map<String, String> = emptyMap(),
         club: Boolean = false,
         analytics: GameAnalytics = GameAnalytics.None,
+        playback: PlaybackMode = PlaybackMode.Normal,
     ) = GameViewModel(
         "ornek",
         GameServices(
@@ -199,6 +201,7 @@ class GameViewModelTest {
             OnboardingRules(Episodes(episodes, descriptions), settings),
             GameEconomy(economy, EconomyRules(), ClubPurchases(club), { LocalDate(2026, 11, 12) }),
             analytics,
+            playback,
         ),
     )
 
@@ -310,6 +313,39 @@ class GameViewModelTest {
         advanceTimeBy(5_000)
         settle()
         assertEquals(listOf("orada mısın", "Yazma.", "göremedin"), vm.texts())
+    }
+
+    @Test
+    fun quickModeShortensTypingAndSkipsWaitsWithoutAsking() = runTest(dispatcher) {
+        val saves = FakeSaves()
+        val vm = viewModel(saves, playback = QuickPlayback(QuickMode().apply { set(true) }))
+        settle()
+        // "orada mısın": 940 ms yerine 94 ms "yazıyor…".
+        advanceTimeBy(93)
+        settle()
+        assertEquals("Selin", vm.state.value.typing)
+        advanceTimeBy(1)
+        settle()
+        assertEquals(listOf("orada mısın"), vm.texts())
+        vm.sendNow(GameAction.Choose(1))
+        settle()
+        // Bir dakikalık bekleme soru gösterilmeden atlanır, akış delile geçer.
+        assertEquals(GamePrompt.Evidence("kapi", "iz"), vm.state.value.prompt)
+        assertNull(saves.state.value.progress("ornek").pendingWait)
+    }
+
+    @Test
+    fun aJumpedSaveShowsTheEndCardThenStartsTheEpisode() = runTest(dispatcher) {
+        // Geliştiricinin "Bölüme git"i (K4): 2. bölüme atlanmış kayıt, önceki bölümün sonu kartından başlar.
+        val saves = FakeSaves(PlayerSave.empty().withProgress("ornek", checkNotNull(jumpProgress(1, 2))))
+        val vm = viewModel(saves)
+        settle()
+        assertEquals(GamePrompt.EpisodeEnd(endingId = null, hasNext = true), vm.state.value.prompt)
+        vm.sendNow(GameAction.NextEpisode)
+        advanceTimeBy(5_000)
+        settle()
+        assertEquals(listOf("son"), vm.texts())
+        assertEquals(GamePrompt.EpisodeEnd(endingId = "a", hasNext = false, canReplay = true), vm.state.value.prompt)
     }
 
     @Test

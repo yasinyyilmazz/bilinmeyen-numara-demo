@@ -23,5 +23,6 @@ class RoutesTest {
         assertEquals(InboxRoute, Json.decodeFromString<InboxRoute>(Json.encodeToString(InboxRoute)))
         assertEquals(SettingsRoute, Json.decodeFromString<SettingsRoute>(Json.encodeToString(SettingsRoute)))
         assertEquals(DesignPreviewRoute, Json.decodeFromString<DesignPreviewRoute>(Json.encodeToString(DesignPreviewRoute)))
+        assertEquals(JumpToEpisodeRoute, Json.decodeFromString<JumpToEpisodeRoute>(Json.encodeToString(JumpToEpisodeRoute)))
     }
 }

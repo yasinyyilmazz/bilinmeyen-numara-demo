@@ -27,8 +27,11 @@ import com.bilinmeyennumara.app.resources.Res
 import com.bilinmeyennumara.app.resources.a11y_hour_earlier
 import com.bilinmeyennumara.app.resources.a11y_hour_later
 import com.bilinmeyennumara.app.resources.action_design_preview
+import com.bilinmeyennumara.app.resources.action_dev_jump
 import com.bilinmeyennumara.app.resources.action_dev_reset
 import com.bilinmeyennumara.app.resources.action_dev_sample
+import com.bilinmeyennumara.app.resources.dev_quick_mode
+import com.bilinmeyennumara.app.resources.dev_quick_mode_hint
 import com.bilinmeyennumara.app.resources.settings_account_note
 import com.bilinmeyennumara.app.resources.settings_high_contrast
 import com.bilinmeyennumara.app.resources.settings_high_contrast_hint
@@ -119,6 +122,9 @@ fun SettingsScreen(
             NavButton(label = stringResource(Res.string.action_design_preview), onClick = tools.onDesignPreview, emphasized = false)
             NavButton(label = stringResource(Res.string.action_dev_sample), onClick = tools.onLoadSample, emphasized = false)
             NavButton(label = stringResource(Res.string.action_dev_reset), onClick = tools.onReset, emphasized = false)
+            // Hızlı test modu ve bölüme atlama (K4): emülatörde bölümleri dakikalarda oynamak için.
+            Toggle(Res.string.dev_quick_mode, Res.string.dev_quick_mode_hint, tools.quickMode, tools.onQuickMode)
+            NavButton(label = stringResource(Res.string.action_dev_jump), onClick = tools.onJumpToEpisode, emphasized = false)
         }
     }
 }

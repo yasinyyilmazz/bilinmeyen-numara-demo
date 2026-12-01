@@ -5,13 +5,17 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.navigation.NavHostController
 import com.bilinmeyennumara.app.analytics.GameAnalytics
 import com.bilinmeyennumara.app.analytics.GameEvent
 import com.bilinmeyennumara.app.dev.DeveloperActions
 import com.bilinmeyennumara.app.dev.DeveloperTools
+import com.bilinmeyennumara.app.dev.JumpStory
+import com.bilinmeyennumara.app.game.QuickMode
 import com.bilinmeyennumara.app.review.ReviewPolicy
 import com.bilinmeyennumara.app.store.DailyCalendar
 import com.bilinmeyennumara.app.store.DailyRewards
@@ -20,13 +24,17 @@ import com.bilinmeyennumara.app.store.Purchases
 import com.bilinmeyennumara.app.store.StoreState
 import com.bilinmeyennumara.app.store.starterOfferActive
 import com.bilinmeyennumara.app.story.EndingCardViewModel
+import com.bilinmeyennumara.app.story.StoryCatalog
 import com.bilinmeyennumara.app.story.StoryInfo
+import com.bilinmeyennumara.app.story.indexOrNull
 import com.bilinmeyennumara.app.ui.screens.DailyRewardScreen
 import com.bilinmeyennumara.app.ui.screens.EndingCardScreen
+import com.bilinmeyennumara.app.ui.screens.JumpToEpisodeScreen
 import com.bilinmeyennumara.app.ui.screens.SettingsExtras
 import com.bilinmeyennumara.app.ui.screens.SettingsScreen
 import com.bilinmeyennumara.app.ui.screens.StoreNote
 import com.bilinmeyennumara.app.ui.screens.StoreScreen
+import com.bilinmeyennumara.content.EpisodeSource
 import com.bilinmeyennumara.data.AppSettings
 import com.bilinmeyennumara.data.EconomyRepository
 import com.bilinmeyennumara.data.EconomyState
@@ -101,10 +109,15 @@ internal fun DailyRewardDestination(onBack: () -> Unit) {
     )
 }
 
-/** Ayarlar; geliştirme sürümünde geliştirici araçlarıyla (tasarım önizleme, örnek kayıt, kaydı sıfırlama). */
+/**
+ * Ayarlar; geliştirme sürümünde geliştirici araçlarıyla (tasarım önizleme, örnek kayıt, kaydı sıfırlama, hızlı test modu,
+ * bölüme git).
+ */
 @Composable
-internal fun SettingsDestination(developerTools: Boolean, onBack: () -> Unit, onDesignPreview: () -> Unit) {
+internal fun SettingsDestination(developerTools: Boolean, navController: NavHostController) {
     val tools = if (developerTools) koinInject<DeveloperTools>() else null
+    val quick = if (developerTools) koinInject<QuickMode>() else null
+    val quickOn = quick?.enabled?.collectAsState()?.value ?: false
     val repository = koinInject<SettingsRepository>()
     val settings by repository.settings.collectAsState(AppSettings())
     val scope = rememberCoroutineScope()
@@ -114,13 +127,16 @@ internal fun SettingsDestination(developerTools: Boolean, onBack: () -> Unit, on
     SettingsScreen(
         settings = settings,
         onChange = { change -> scope.launch { repository.update(change) } },
-        onBack = onBack,
+        onBack = { navController.popBackStack() },
         developer =
         tools?.let {
             DeveloperActions(
-                onDesignPreview = onDesignPreview,
+                onDesignPreview = { navController.navigate(DesignPreviewRoute) },
                 onLoadSample = { scope.launch { it.loadSample() } },
                 onReset = { scope.launch { it.reset() } },
+                quickMode = quickOn,
+                onQuickMode = { on -> quick?.set(on) },
+                onJumpToEpisode = { navController.navigate(JumpToEpisodeRoute) },
             )
         },
         extras =
@@ -128,6 +144,26 @@ internal fun SettingsDestination(developerTools: Boolean, onBack: () -> Unit, on
             onPrivacyOptions = consent::showPrivacyOptions.takeIf { privacyRequired },
             onPermission = { granted -> analytics.log(GameEvent.NotificationPermission(granted)) },
         ),
+    )
+}
+
+/**
+ * Geliştiricinin "Bölüme git"i (K4): hikâyeler katalogdan, bölümleri hikâye dizininden. Onaylanan bölüme atlanınca o sohbet
+ * açılır ([onOpenChat]).
+ */
+@Composable
+internal fun JumpToEpisodeDestination(onBack: () -> Unit, onOpenChat: (storyId: String) -> Unit) {
+    val tools = koinInject<DeveloperTools>()
+    val catalog = koinInject<StoryCatalog>()
+    val episodes = koinInject<EpisodeSource>()
+    val stories by produceState(emptyList<JumpStory>(), catalog, episodes) {
+        value = catalog.all().map { JumpStory(it.id, it.title, episodes.indexOrNull(it.id)?.seasons.orEmpty()) }
+    }
+    val scope = rememberCoroutineScope()
+    JumpToEpisodeScreen(
+        stories = stories,
+        onBack = onBack,
+        onJump = { jump -> scope.launch { if (tools.jumpTo(jump)) onOpenChat(jump.storyId) } },
     )
 }
 

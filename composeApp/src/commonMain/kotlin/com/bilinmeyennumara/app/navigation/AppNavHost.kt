@@ -14,6 +14,9 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.bilinmeyennumara.app.analytics.GameAnalytics
 import com.bilinmeyennumara.app.analytics.GameEvent
+import com.bilinmeyennumara.app.dev.DeveloperTools
+import com.bilinmeyennumara.app.dev.rememberDevLaunchApplied
+import com.bilinmeyennumara.app.game.QuickMode
 import com.bilinmeyennumara.app.story.LocalStoryId
 import com.bilinmeyennumara.app.story.StoryCatalog
 import com.bilinmeyennumara.app.story.StoryInfo
@@ -34,6 +37,8 @@ fun AppNavHost(
     catalog: StoryCatalog = koinInject(),
     developerTools: Boolean = false,
 ) {
+    // Geliştirme sürümü (K4): adb'den gelen istek uygulanmadan gezinme çizilmez (açılış ekranı zaten siyah).
+    if (developerTools && !rememberDevLaunchGate(navController, catalog)) return
     val back: () -> Unit = { navController.popBackStack() }
     OpenRequestedStory(navController, catalog)
 
@@ -87,11 +92,37 @@ fun AppNavHost(
         composable<EndingsRoute> { EndingsDestination(navController) }
         composable<StoreRoute> { StoreDestination(onBack = back) }
         composable<DailyRewardRoute> { DailyRewardDestination(onBack = back) }
-        composable<SettingsRoute> {
-            SettingsDestination(developerTools, onBack = back, onDesignPreview = { navController.navigate(DesignPreviewRoute) })
-        }
+        composable<SettingsRoute> { SettingsDestination(developerTools, navController) }
         composable<DesignPreviewRoute> { DesignPreviewScreen(onBack = back) }
+        composable<JumpToEpisodeRoute> { JumpToEpisodeDestination(onBack = back, onOpenChat = navController::openChatOverInbox) }
     }
+}
+
+/**
+ * adb ile verilen geliştirici isteğini (K4) uygular: hızlı mod, bölüme atlama, sonra sohbet isteği ([LaunchRequests.openStory]:
+ * açılış ekranı ya da [OpenRequestedStory] sohbeti bildirimle aynı yoldan açar). İlk istek uygulanana kadar false döner.
+ * Uygulama açıkken gelen atlamada önce mesaj kutusuna dönülür ki açık sohbet atlanan kaydın üstüne yazmasın; yine de kesin
+ * sonuç için `am start -S` (uygulamayı yeniden başlatır) önerilir. Katalogda olmayan hikâyeye atlanmaz (kayda dokunulmaz).
+ */
+@Composable
+private fun rememberDevLaunchGate(navController: NavHostController, catalog: StoryCatalog): Boolean {
+    val tools = koinInject<DeveloperTools>()
+    val quick = koinInject<QuickMode>()
+    return rememberDevLaunchApplied { launch ->
+        launch.quick?.let(quick::set)
+        val jump = launch.jump?.takeIf { catalog.find(it.storyId) != null }
+        if (jump != null) {
+            // Gezinme çizildiyse (uygulama açıkken gelen istek) önce mesaj kutusuna dönülür.
+            if (navController.currentDestination != null) navController.popBackStack<InboxRoute>(inclusive = false)
+            if (tools.jumpTo(jump)) LaunchRequests.openStory.value = jump.storyId
+        }
+    }
+}
+
+/** Sohbet her zaman mesaj kutusunun üstünde açılır (E8): aradaki ekranlar kapanır, mesaj kutusu yoksa açılır. */
+private fun NavHostController.openChatOverInbox(storyId: String) {
+    if (!popBackStack<InboxRoute>(inclusive = false)) navigate(InboxRoute)
+    navigate(GameRoute(storyId))
 }
 
 /** Hikâyeyi katalogdan bulur ve ekranı o hikâyenin vurgu rengiyle çizer. Bilinmeyen kimlikte geri döner. */

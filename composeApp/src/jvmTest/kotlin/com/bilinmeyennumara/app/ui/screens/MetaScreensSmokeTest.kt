@@ -6,6 +6,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -194,5 +196,40 @@ class MetaScreensSmokeTest {
         onNodeWithText("Örnek kayıt yükle").assertExists()
         onNodeWithText("Reklam izle").assertDoesNotExist()
         onNodeWithText("Ödülü al").assertDoesNotExist()
+    }
+
+    /** K4: hızlı test modu anahtarı ve "Bölüme git" yalnız geliştirici araçlarıyla. */
+    @Test
+    fun settingsOfferQuickModeAndJumpToEpisodeToDevelopers() = runComposeUiTest {
+        var quick by mutableStateOf(false)
+        var jumpOpened = false
+        setScreen {
+            SettingsScreen(
+                AppSettings(),
+                onChange = {},
+                onBack = {},
+                developer =
+                DeveloperActions(
+                    onDesignPreview = {},
+                    onLoadSample = {},
+                    onReset = {},
+                    quickMode = quick,
+                    onQuickMode = { quick = it },
+                    onJumpToEpisode = { jumpOpened = true },
+                ),
+            )
+        }
+        onNodeWithText("Hızlı test modu").performScrollTo().assertIsOff().performClick()
+        assertTrue(quick)
+        onNodeWithText("Hızlı test modu").assertIsOn()
+        onNodeWithText("Bölüme git").performScrollTo().performClick()
+        assertTrue(jumpOpened)
+    }
+
+    @Test
+    fun settingsHideQuickModeAndJumpToEpisodeFromPlayers() = runComposeUiTest {
+        setScreen { SettingsScreen(AppSettings(), onChange = {}, onBack = {}) }
+        onNodeWithText("Hızlı test modu").assertDoesNotExist()
+        onNodeWithText("Bölüme git").assertDoesNotExist()
     }
 }

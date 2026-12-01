@@ -38,6 +38,7 @@ internal class GameSession(
     private val onboarding = services.onboarding
     private val economy = services.economy
     private val analytics = services.analytics
+    private val playback = services.playback
     private var sessionStartMillis = 0L
 
     private lateinit var player: EpisodePlayer
@@ -105,7 +106,7 @@ internal class GameSession(
 
             // Mesaj, duraklama, efekt, sahne, telefon anı, müzik, ses, şarj, Arşiv: gösterilir, durum kayda geçer.
             else -> {
-                present(event, publish)
+                present(event, publish, playback)
                 commit(step.progress)
                 true
             }
@@ -138,9 +139,14 @@ internal class GameSession(
         if ((waiting.pendingWait?.startedAtEpochMillis ?: 0) >= sessionStartMillis) {
             analytics.log(GameEvent.WaitStarted(storyId, total / MILLIS_PER_MINUTE))
         }
-        ask(GamePrompt.Wait(event.untilEpochMillis, total, event.notification, event.cause))
-        val skip = actions.receiveUntil<GameAction.SkipAction>(promptId, event.untilEpochMillis, clock)
-        ask(null)
+        // Geliştiricinin hızlı test modu (K4): soru gösterilmez, geliştirici atlaması (hak harcamaz) hemen uygulanır.
+        val skip =
+            if (playback.autoSkipWaits) {
+                GameAction.SkipWait
+            } else {
+                ask(GamePrompt.Wait(event.untilEpochMillis, total, event.notification, event.cause))
+                actions.receiveUntil<GameAction.SkipAction>(promptId, event.untilEpochMillis, clock).also { ask(null) }
+            }
         // Tek an: hak düşülürken (disk yazması) bekleme biterse atlama yine o ana göre yapılır, "bitmiş bekleme" hatası olmaz.
         val now = clock.millis()
         val running = progress.pendingWait?.takeIf { !it.isOver(now) }
@@ -258,17 +264,17 @@ private fun GameUiState.withMemoryNote(owner: String): GameUiState = copy(memory
 
 /**
  * Kayda geçmeden önce ekranda olan: karakterin mesajından önce "yazıyor…" süresi, duraklama, tek seferlik efekt ve ses.
- * Oyuncunun mesajı ve diğer olaylar beklemeden geçer.
+ * Oyuncunun mesajı ve diğer olaylar beklemeden geçer. Süreleri [playback] belirler (geliştiricinin hızlı modunda kısalır).
  */
-private suspend fun present(event: PlayEvent, publish: ((GameUiState) -> GameUiState) -> Unit) {
+private suspend fun present(event: PlayEvent, publish: ((GameUiState) -> GameUiState) -> Unit, playback: PlaybackMode) {
     when (event) {
         is PlayEvent.ShowMessage ->
             if (!event.fromPlayer && event.typingMillis > 0) {
                 publish { it.copy(typing = event.speaker) }
-                delay(event.typingMillis)
+                delay(playback.typingMillis(event.typingMillis))
             }
 
-        is PlayEvent.Pause -> delay(event.millis)
+        is PlayEvent.Pause -> delay(playback.pauseMillis(event.millis))
 
         is PlayEvent.ShowEffect -> publish { it.copy(effect = EffectPulse(event.effect, (it.effect?.id ?: 0) + 1)) }
 

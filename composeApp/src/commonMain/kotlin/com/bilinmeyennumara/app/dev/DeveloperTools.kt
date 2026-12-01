@@ -10,12 +10,14 @@ import com.bilinmeyennumara.app.resources.dev_sample_speaker_deniz
 import com.bilinmeyennumara.app.resources.dev_sample_speaker_selin
 import com.bilinmeyennumara.data.SaveRepository
 import com.bilinmeyennumara.engine.model.Attachment
+import com.bilinmeyennumara.engine.model.SeasonInfo
 import com.bilinmeyennumara.engine.save.EpisodeRef
 import com.bilinmeyennumara.engine.save.HistoryEntry
 import com.bilinmeyennumara.engine.save.PendingWait
 import com.bilinmeyennumara.engine.save.PlayerSave
 import com.bilinmeyennumara.engine.save.Position
 import com.bilinmeyennumara.engine.save.StoryProgress
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.getString
 import kotlin.time.Clock
 
@@ -42,6 +44,16 @@ class DeveloperTools(private val saves: SaveRepository, private val clock: Clock
 
     suspend fun reset() {
         saves.update { PlayerSave.empty() }
+    }
+
+    /**
+     * "Bölüme git" (K4): yalnız [jump]'ın hikâyesinin kaydı o bölümün başına alınır ([jumpProgress]); diğer hikâyelere dokunulmaz.
+     * Desteklenmeyen bölümde (sonraki bir sezonun 1. bölümü) kayıt değişmez ve false döner.
+     */
+    suspend fun jumpTo(jump: EpisodeJump): Boolean {
+        val progress = jumpProgress(jump.season, jump.episode) ?: return false
+        saves.update { it.withProgress(jump.storyId, progress) }
+        return true
     }
 }
 
@@ -95,5 +107,18 @@ fun sampleSave(now: Long, t: SampleTexts): PlayerSave {
     return PlayerSave.empty().withProgress("gece0312", gece).withProgress("kayipsinyal", kayip)
 }
 
-/** Geliştirici araçları (sadece geliştirme sürümünde Ayarlar'da görünür). */
-data class DeveloperActions(val onDesignPreview: () -> Unit, val onLoadSample: () -> Unit, val onReset: () -> Unit)
+/**
+ * Geliştirici araçları (sadece geliştirme sürümünde Ayarlar'da görünür). [quickMode] hızlı test modunun anahtarı, [onQuickMode]
+ * onu değiştirir; [onJumpToEpisode] "Bölüme git" ekranını açar (K4).
+ */
+data class DeveloperActions(
+    val onDesignPreview: () -> Unit,
+    val onLoadSample: () -> Unit,
+    val onReset: () -> Unit,
+    val quickMode: Boolean = false,
+    val onQuickMode: (Boolean) -> Unit = {},
+    val onJumpToEpisode: () -> Unit = {},
+)
+
+/** "Bölüme git" ekranındaki bir hikâye (K4): adı ve yayındaki sezonları (hikâye dizininden; dizin yoksa boş). */
+data class JumpStory(val storyId: String, val title: StringResource, val seasons: List<SeasonInfo>)

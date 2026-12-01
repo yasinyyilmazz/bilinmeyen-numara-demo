@@ -10,6 +10,9 @@ import com.bilinmeyennumara.app.game.GameEconomy
 import com.bilinmeyennumara.app.game.GameServices
 import com.bilinmeyennumara.app.game.GameViewModel
 import com.bilinmeyennumara.app.game.OnboardingRules
+import com.bilinmeyennumara.app.game.PlaybackMode
+import com.bilinmeyennumara.app.game.QuickMode
+import com.bilinmeyennumara.app.game.QuickPlayback
 import com.bilinmeyennumara.app.game.Today
 import com.bilinmeyennumara.app.game.WaitSettingsSource
 import com.bilinmeyennumara.app.game.waitSettings
@@ -75,7 +78,7 @@ import kotlin.time.Clock
 
 /**
  * Uygulama genelindeki bağımlılıklar. Yeni servisler (içerik indirme, ekonomi, bildirim) ilgili adımlarda buraya eklenir.
- * @param developerTools geliştirme sürümünde true: test hikâyesi mesaj kutusunda görünür
+ * @param developerTools geliştirme sürümünde true: test hikâyesi mesaj kutusunda görünür, hızlı test modu (K4) kullanılabilir
  */
 fun appModule(platformContext: PlatformContext, developerTools: Boolean = false): Module = module {
     single<StoryCatalog> { BuiltInStoryCatalog(includeTestStory = developerTools) }
@@ -125,11 +128,14 @@ fun appModule(platformContext: PlatformContext, developerTools: Boolean = false)
     single<DailyRewards> { EconomyDailyRewards(get(), get(), get(), get()) }
     single<ImageSharer> { ImageSharer { png, fileName, text -> platformContext.shareImage(png, fileName, text) } }
     single { DeveloperTools(get(), get()) }
+    // Hızlı test modu (K4): anahtar yalnız bellekte; yayın sürümünde oynatma her zaman normal hızda.
+    single { QuickMode() }
+    single<PlaybackMode> { if (developerTools) QuickPlayback(get()) else PlaybackMode.Normal }
     viewModel { LaunchViewModel(get(), get(), get(), get(), get()) }
     viewModel { InboxViewModel(get(), get(), get(), get()) }
     single { OnboardingRules(get(), get()) }
     single { GameEconomy(get(), get(), get(), get()) }
-    single { GameServices(get(), get(), get(), get(), get(), get(), get()) }
+    single { GameServices(get(), get(), get(), get(), get(), get(), get(), get()) }
     viewModel { (storyId: String) -> GameViewModel(storyId, get()) }
     viewModel { (storyId: String) -> StoryCardViewModel(storyId, get(), get()) }
     viewModel { (storyId: String) -> ArchiveViewModel(storyId, get(), get()) }

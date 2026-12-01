@@ -44,3 +44,7 @@ data object SettingsRoute
 /** Tasarım önizleme (E1): bütün bileşenler tek ekranda. Sadece geliştirme sürümünde Ayarlar'dan açılır. */
 @Serializable
 data object DesignPreviewRoute
+
+/** Geliştiricinin "Bölüme git" ekranı (K4). Sadece geliştirme sürümünde Ayarlar'dan açılır. */
+@Serializable
+data object JumpToEpisodeRoute
